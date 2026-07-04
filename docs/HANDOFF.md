@@ -1,6 +1,12 @@
-# HANDOFF — updated 2026-07-04
+---
+updated: 2026-07-04
+git_commit: 6341855
+branch: main
+---
 
-> Session memory. The `/handoff` command maintains this file. It describes NOW, not history — overwrite stale sections.
+# HANDOFF
+
+> Session memory. The `/handoff` skill maintains this file. It describes NOW, not history — overwrite stale sections. Reference code as `file:line`, never pasted blocks.
 
 ## Current state
 

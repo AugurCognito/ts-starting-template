@@ -38,7 +38,12 @@ A task is **not complete** until `pnpm verify` passes. No exceptions. The Stop h
 - `src/` — source. `tests/` — Vitest tests **mirroring the `src/` tree** (Elixir convention): `src/foo/bar.ts` → `tests/foo/bar.test.ts`. 80% coverage thresholds.
 - `slop-rules/` — ast-grep AST rules against LLM-slop patterns (silent fallbacks, log-and-continue catches, `as any`, narrator comments, N+1 awaits in map).
 - `scripts/` — repo tooling (pnpm enforcement).
+- `docs/` — `decisions.md` (append-only decision log) · `guides/` (how-tos) · `plans/` + `plans/archive/` (dated plans, kept after execution) · `reports/` (dated research) · `HANDOFF.md` (session memory).
 - Gates: lefthook (`lefthook.yml`) locally, `.github/workflows/ci.yml` in CI. Local hooks are bypassable; CI is not.
+
+## Finding Things
+
+Grep/Glob plus the `Explore` agent (pinned to haiku) — that's the whole search stack. No semantic index, no committed code map; deliberate, see `docs/decisions.md`.
 
 ## What Does NOT Exist (yet)
 
@@ -46,6 +51,8 @@ No runtime dependencies, no server, no database, no e2e tests, no deployment. Do
 
 ## Session Workflow
 
-- Long task? Write a plan first (`/plan` command → `docs/plans/`).
-- Ending a session mid-task? Update `docs/HANDOFF.md` (`/handoff` command).
-- Found something non-obvious? Record it (`/report` command) or update this file — with the WHY, not just the WHAT.
+- Long task? Write a plan first (`/plan` skill → `docs/plans/`).
+- Ending a session mid-task? Update `docs/HANDOFF.md` (`/handoff` skill — also archives completed plans).
+- Found something non-obvious? Record it (`/report` skill) or update this file — with the WHY, not just the WHAT.
+- Made a call the code can't express (tool choice, rejected approach, policy)? Append it to `docs/decisions.md`.
+- Blocked install or writing a new slop rule? `docs/guides/` first.
