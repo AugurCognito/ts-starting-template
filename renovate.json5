@@ -1,0 +1,20 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'config:best-practices', // includes pinDigests for actions, npm dedupe, etc.
+  ],
+  // Supply-chain cooldown, mirrors pnpm's minimumReleaseAge.
+  minimumReleaseAge: '3 days',
+  schedule: ['before 6am on monday'],
+  packageRules: [
+    {
+      groupName: 'dev dependencies (non-major)',
+      matchDepTypes: ['devDependencies'],
+      matchUpdateTypes: ['minor', 'patch'],
+    },
+    {
+      groupName: 'GitHub Actions',
+      matchManagers: ['github-actions'],
+    },
+  ],
+}

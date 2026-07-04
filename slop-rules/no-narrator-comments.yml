@@ -1,0 +1,9 @@
+# ex_slop: NarratorComment / StepComment — comments that narrate instead of inform.
+id: no-narrator-comments
+language: typescript
+severity: warning
+message: Narrator comment — delete it; the code already says this.
+note: Comments earn their place by stating constraints the code cannot express.
+rule:
+  kind: comment
+  regex: "^//\\s*(First,?|Now,?|Next,?|Then,?|Finally,?|Step \\d|Here we|Let's|We (now|then|first))\\b"

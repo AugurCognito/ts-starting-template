@@ -1,0 +1,42 @@
+{
+  "name": "ts-starting-template",
+  "version": "0.1.0",
+  "description": "Agent-ready TypeScript starter: fast feedback loops, enforced verification, hardened CI.",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "preinstall": "node scripts/only-pnpm.mjs",
+    "prepare": "lefthook install",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "lint:arch": "depcruise src",
+    "format": "biome format --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "knip": "knip",
+    "verify": "pnpm typecheck && pnpm lint && pnpm lint:slop && pnpm test && pnpm knip && pnpm build",
+    "lint:slop": "node_modules/@ast-grep/cli/ast-grep scan --error"
+  },
+  "devDependencies": {
+    "@ast-grep/cli": "^0.44.0",
+    "@biomejs/biome": "2.5.2",
+    "@commitlint/cli": "^21.2.0",
+    "@commitlint/config-conventional": "^21.2.0",
+    "@tsconfig/node24": "^24.0.4",
+    "@tsconfig/strictest": "^2.0.8",
+    "@types/node": "^26.1.0",
+    "@vitest/coverage-v8": "4.1.9",
+    "dependency-cruiser": "^18.0.0",
+    "knip": "^6.24.0",
+    "lefthook": "^2.1.9",
+    "typescript": "6.0.3",
+    "vitest": "4.1.9"
+  }
+}

@@ -1,0 +1,9 @@
+# Escape-hatch slop: `as any` / `as unknown as T` bypasses the type system.
+id: no-as-any
+language: typescript
+severity: error
+message: Type-assertion escape hatch — model the real type instead.
+rule:
+  any:
+    - pattern: $EXPR as any
+    - pattern: $EXPR as unknown as $T

@@ -1,0 +1,10 @@
+# pnpm settings file (not a multi-package workspace).
+
+# Supply-chain cooldown: refuse package versions published less than 24h ago.
+# Default in pnpm 11+; set explicitly so older pnpm clones get it too.
+minimumReleaseAge: 1440
+
+# Postinstall scripts are blocked by default; approve only what needs them.
+allowBuilds:
+  '@ast-grep/cli': true
+  lefthook: true

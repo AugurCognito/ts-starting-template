@@ -1,0 +1,10 @@
+# ex_slop: QueryInEnumMap — awaited I/O per element is an N+1 in disguise.
+id: no-await-query-in-map
+language: typescript
+severity: warning
+message: Awaited call per array element — batch the operation or use Promise.all deliberately.
+rule:
+  pattern: $ITEMS.map(async ($$$ARGS) => $$$BODY)
+  has:
+    kind: await_expression
+    stopBy: end

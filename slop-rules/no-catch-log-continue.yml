@@ -1,0 +1,20 @@
+# ex_slop: RescueWithoutReraise — a catch that only logs swallows the failure.
+id: no-catch-log-continue
+language: typescript
+severity: warning
+message: Catch block only logs — rethrow, handle meaningfully, or delete the try/catch.
+note: Logging is not handling. If nothing can be done here, let the error propagate.
+rule:
+  kind: catch_clause
+  has:
+    kind: statement_block
+    all:
+      - has:
+          pattern: console.$METHOD($$$ARGS)
+          stopBy: end
+      - not:
+          has:
+            any:
+              - kind: throw_statement
+              - kind: return_statement
+            stopBy: end

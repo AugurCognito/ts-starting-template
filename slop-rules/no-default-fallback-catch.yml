@@ -1,0 +1,14 @@
+# ex_slop: TryRescueWithSafeAlternative — a catch returning a silent default hides real failures.
+id: no-default-fallback-catch
+language: typescript
+severity: warning
+message: Catch returns a silent default — this hides real failures. Propagate or handle explicitly.
+rule:
+  kind: catch_clause
+  has:
+    stopBy: end
+    any:
+      - pattern: return null
+      - pattern: return undefined
+      - pattern: return []
+      - pattern: "return {}"
