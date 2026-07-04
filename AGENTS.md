@@ -35,7 +35,7 @@ A task is **not complete** until `pnpm verify` passes. No exceptions. The Stop h
 
 ## Architecture
 
-- `src/` — source; `src/**/*.test.ts` colocated tests (Vitest, 80% coverage thresholds).
+- `src/` — source. `tests/` — Vitest tests **mirroring the `src/` tree** (Elixir convention): `src/foo/bar.ts` → `tests/foo/bar.test.ts`. 80% coverage thresholds.
 - `slop-rules/` — ast-grep AST rules against LLM-slop patterns (silent fallbacks, log-and-continue catches, `as any`, narrator comments, N+1 awaits in map).
 - `scripts/` — repo tooling (pnpm enforcement).
 - Gates: lefthook (`lefthook.yml`) locally, `.github/workflows/ci.yml` in CI. Local hooks are bypassable; CI is not.

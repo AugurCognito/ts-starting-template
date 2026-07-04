@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@latest/schema.json",
   "entry": ["src/index.ts"],
-  "project": ["src/**/*.ts", "scripts/**/*.mjs"],
+  "project": ["src/**/*.ts", "tests/**/*.ts", "scripts/**/*.mjs"],
   "ignoreDependencies": ["@ast-grep/cli"]
 }
