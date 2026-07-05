@@ -21,7 +21,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "knip": "knip",
-    "verify": "pnpm typecheck && pnpm lint && pnpm lint:slop && pnpm test && pnpm knip && pnpm build",
+    "verify": "pnpm typecheck && pnpm lint && pnpm lint:slop && pnpm lint:arch && pnpm test && pnpm knip && pnpm build",
     "lint:slop": "node_modules/@ast-grep/cli/ast-grep scan --error"
   },
   "devDependencies": {

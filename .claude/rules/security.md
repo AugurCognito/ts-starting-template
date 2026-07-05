@@ -1,12 +1,6 @@
----
-paths:
-  - '.github/**'
-  - 'scripts/**'
----
+# Security rules
 
-# CI & scripts security rules
-
-- GitHub Actions: every `uses:` is pinned to a full 40-char commit SHA with a `# vX` comment. Never pin to a tag.
-- Workflows declare least-privilege `permissions:` (top-level `contents: read`; elevate per job).
-- Every job has `timeout-minutes`.
-- Scripts never embed credentials; read from env and fail loudly when missing.
+- Never read or print `.env*` contents — reference `.env.example` for shape.
+- Never pipe downloads to a shell (`curl | sh`); download, inspect, then run.
+- Secrets come from the environment, never literals in code, config, or tests.
+- Every new dependency needs a stated justification (what it does that the stdlib or an existing dep cannot) before it lands in `package.json`.

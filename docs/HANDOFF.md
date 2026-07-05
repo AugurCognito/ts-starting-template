@@ -1,7 +1,8 @@
 ---
-updated: 2026-07-04
-git_commit: 6341855
+updated: 2026-07-06
+git_commit: fbec685
 branch: main
+last_green_verify: 2026-07-06 03:25 — pnpm verify
 ---
 
 # HANDOFF
@@ -10,7 +11,7 @@ branch: main
 
 ## Current state
 
-Fresh template. `pnpm verify` passes end to end. No product code yet — `src/` holds the sample `greet` module.
+Fresh template. `pnpm verify` passes end to end (now includes `lint:arch`). No product code yet — `src/` holds the sample `greet` module. Harness SOTA upgrade (2026-07-06) is uncommitted in the working tree: hooks in `.claude/hooks/`, sandbox-enabled settings, rewritten skills, `/audit` skill — see `docs/decisions.md` 2026-07-06 entry.
 
 ## In-flight task
 
